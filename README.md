@@ -4,12 +4,40 @@ Proyecto académico con tres gráficas en Python para analizar modelos asociados
 
 ## Gráficas
 
-1. **Calibración del sensor de nivel** — representa \(h(s)=\frac{3s}{s+1}\) para \(0\leq s\leq30\), con su asíntota de 3 m y la advertencia en \(h=2{,}8\) m.
-   ![Calibración del sensor de nivel](figuras/calibracion_sensor_nivel.png)
-2. **Caudal de la bomba según la altura** — muestra el caudal por tramos: apagada hasta 0,5 m, aumento progresivo hasta 80 L/min y luego caudal constante.
-   ![Caudal de la bomba según la altura](figuras/caudal_bomba_por_altura.png)
-3. **Evolución del volumen durante la jornada** — grafica \(V(t)=1000+120t^2-10t^3\) entre 0 y 12 h, junto con la capacidad nominal de 4000 L.
-   ![Evolución del volumen durante la jornada](figuras/evolucion_volumen_jornada.png)
+### Calibración del sensor de nivel
+
+La altura estimada depende de la señal normalizada $s$, para $0\leq s\leq 30$. La curva se aproxima a una asíntota de 3 m y señala el umbral de advertencia de 2,8 m.
+
+$$
+h(s)=\frac{3s}{s+1}
+$$
+
+![Gráfica de calibración del sensor de nivel](figuras/calibracion_sensor_nivel.png)
+
+### Caudal de la bomba según la altura
+
+El caudal $P(h)$ se apaga por debajo de 0,5 m, aumenta linealmente hasta 80 L/min y luego permanece constante.
+
+$$
+P(h)=
+\begin{cases}
+0, & 0\leq h<0{,}5,\\
+80\,(h-0{,}5), & 0{,}5\leq h<1{,}5,\\
+80, & 1{,}5\leq h<3.
+\end{cases}
+$$
+
+![Gráfica del caudal de la bomba según la altura](figuras/caudal_bomba_por_altura.png)
+
+### Evolución del volumen durante la jornada
+
+El volumen $V(t)$ se modela entre 0 y 12 horas. Esta evolución es un escenario independiente del caudal de la bomba; también se muestra la capacidad nominal de 4000 L.
+
+$$
+V(t)=1000+120t^2-10t^3,\qquad 0\leq t\leq 12
+$$
+
+![Gráfica de la evolución del volumen durante la jornada](figuras/evolucion_volumen_jornada.png)
 
 ## Requisitos
 
